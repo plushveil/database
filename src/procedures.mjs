@@ -55,7 +55,7 @@ async function getAllProcedures () {
     } else {
       const content = await fs.promises.readFile(file, { encoding: 'utf-8' })
       const sql = await parse(content)
-      allProcedures[name] = (db, ...args) => db.query(sql, ...args)
+      allProcedures[name] = (db, ...args) => db.query(sql, [...args])
     }
   }
 
